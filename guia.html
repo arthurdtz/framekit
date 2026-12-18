@@ -22,7 +22,7 @@ aside{position:sticky;top:18px;background:#242429;padding:25px;border-radius:18p
 <div class="options" id="ias" role="group" aria-label="Escolha uma IA">
 <button data-id="codex" aria-pressed="true">Codex</button><button data-id="claude" aria-pressed="false">Claude Code</button><button data-id="gemini" aria-pressed="false">Gemini CLI</button><button data-id="agente" aria-pressed="false">Outro agente</button><button data-id="chat" aria-pressed="false">Outro chat</button></div>
 <p id="como" aria-live="polite"></p>
-<details><summary>Como baixar e abrir o projeto</summary><ol><li>Entre no GitHub com uma conta que tenha acesso ao repositório privado.</li><li>Use <strong>Code → Download ZIP</strong> e extraia tudo. Se já abriu este guia dentro da pasta extraída, pule essa etapa.</li><li>Para usar um agente local, abra a pasta que contém <code>AGENTS.md</code>, <code>scripts</code> e <code>guia.html</code>. Mantenha as pastas ocultas.</li></ol><p>Se preferir usar Git, execute no terminal de uma pasta de trabalho vazia.</p><pre>git clone https://github.com/arthurdtz/framekit.git
+<details><summary>Como baixar e abrir o projeto</summary><p>Para montar um pedido ou usar o guia em um chat, basta esta página. Para trabalhar com os scripts e a skill no computador, siga as etapas abaixo.</p><ol><li><a href="https://github.com/arthurdtz/framekit/archive/refs/heads/main.zip">Baixe o ZIP do Framekit</a> e extraia todos os arquivos.</li><li>Para usar um agente local, abra a pasta que contém <code>AGENTS.md</code>, <code>scripts</code> e <code>guia.html</code>. Mantenha as pastas ocultas.</li></ol><p>Se preferir usar Git, execute no terminal de uma pasta de trabalho vazia.</p><pre>git clone https://github.com/arthurdtz/framekit.git
 cd framekit</pre></details>
 </section>
 <section><small>02 / DIREÇÃO</small><h2>O que guia a edição?</h2>
@@ -51,7 +51,7 @@ uv run scripts/video/curvas.py tabela</pre>
 <details><summary>O comando da skill não apareceu</summary><p>Reabra a raiz do projeto em uma nova sessão. Confira se as pastas ocultas <code>.agents</code> e <code>.claude</code> foram extraídas. Se o aplicativo não reconhecer o comando, escolha <strong>Outro agente</strong>. Para um chat sem arquivos locais, escolha <strong>Outro chat</strong>.</p></details>
 <details><summary>A IA não consegue ver os vídeos</summary><p>Um caminho no seu computador não dá acesso a um chat online. Anexe apenas material autorizado se o aplicativo aceitar esse formato. Outra opção é fornecer a transcrição e uma lista de cenas com tempos. Sem acesso aos arquivos, use o plano como guia de montagem.</p></details>
 </section></main>
-<footer><span>Framekit · Guia local</span><nav><a href="https://developers.openai.com/codex/skills/">Codex</a><a href="https://code.claude.com/docs/en/skills">Claude Code</a><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a></nav></footer>
+<footer><span>Framekit · Guia de uso</span><nav><a href="https://developers.openai.com/codex/skills/">Codex</a><a href="https://code.claude.com/docs/en/skills">Claude Code</a><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a></nav></footer>
 <script>
 const el=id=>document.getElementById(id)
 const apps={

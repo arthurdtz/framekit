@@ -6,7 +6,13 @@
 
 ## Comece aqui
 
-**[Baixe o projeto completo](https://github.com/arthurdtz/framekit/archive/refs/heads/main.zip)**, extraia o ZIP e abra [guia.html](guia.html) no navegador. No GitHub, o link do HTML mostra o código. A versão local tem instruções passo a passo e gera um pedido pronto para copiar.
+**[Abrir o guia interativo do Framekit](https://arthurdtz.github.io/framekit/guia.html)**
+
+Escolha sua IA, o estilo do vídeo e a entrega desejada. O guia gera um pedido pronto para copiar direto no navegador, sem instalação ou download.
+
+[Explorar o catálogo](https://arthurdtz.github.io/framekit/catalogo.html) · [Assistir à demonstração](https://arthurdtz.github.io/framekit/exemplos/motion/)
+
+Para editar com um agente local, [baixe o projeto completo](https://github.com/arthurdtz/framekit/archive/refs/heads/main.zip), extraia o ZIP e abra a pasta no aplicativo.
 
 | Ambiente | Como começar na pasta extraída |
 |---|---|
