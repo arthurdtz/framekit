@@ -1,0 +1,4 @@
+interface:
+  display_name: "Framekit"
+  short_description: "Motion narrado, interfaces e cortes na música"
+  default_prompt: "Use $framekit para escolher o ritmo e editar meu vídeo com os arquivos disponíveis."

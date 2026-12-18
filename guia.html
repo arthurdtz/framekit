@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Framekit · Primeiro vídeo</title>
+<style>
+@font-face{font-family:Outfit;src:url(05-biblioteca/fontes/outfit/outfit-variavel-latin.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#151518;color:#f7f4ee;font:17px/1.5 Outfit,system-ui,sans-serif;--accent:#ff9870;--dim:#c3c1c8;--line:#39393e}
+main,header,footer{width:min(1080px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{padding:26px 0;border-bottom:1px solid var(--line)}header strong{font-size:24px;letter-spacing:-1px}header strong:before{content:"";display:inline-block;width:15px;height:15px;border:3px solid var(--accent);margin-right:9px;transform:rotate(-12deg)}a{color:inherit;text-underline-offset:4px}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.hero{display:grid;grid-template-columns:1fr 28%;align-items:center;padding:54px 0 38px;gap:22px}.hero img{width:100%;max-height:240px;object-fit:contain;transform:rotate(7deg)}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(46px,6vw,86px);line-height:.99;letter-spacing:-.058em;font-weight:600}h1 span,small,summary:hover{color:var(--accent)}small{font:600 13px monospace;letter-spacing:.1em;display:block;margin-bottom:14px}h2{font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.04em}p,li,footer{color:var(--dim)}strong,label{color:#fff}section{padding:28px 0;border-top:1px solid var(--line)}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:5%}
+aside{position:sticky;top:18px;background:#242429;padding:25px;border-radius:18px;border:1px solid var(--line)}button,textarea,input,select{font:inherit;color:inherit;border:1px solid #525258;border-radius:10px;padding:11px 13px;background:#1c1c20}button,select,summary{cursor:pointer}button{font-weight:600;font-size:15px}button:hover{border-color:var(--accent)}.action{background:var(--accent);color:#1b1614;border-color:transparent}.options{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}button[aria-pressed=true]{background:#ff987021;color:#ffb499;border-color:var(--accent)}textarea,select,input{display:block;width:100%;margin:7px 0 14px;resize:vertical}textarea{line-height:1.4;font-size:16px}#pedido{min-height:270px;background:#18181b}label{display:block;margin-top:16px}pre,code{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffc0a6}pre{padding:14px;background:#222226;border-radius:10px}summary{padding:12px 0}details{border-top:1px solid var(--line)}footer{padding:24px 0 44px;font-size:14px}#aviso{color:#aee0bf;font-size:14px}#dica{font-size:15px}ul,ol{padding-left:22px}li{padding:4px 0}:focus-visible{outline:3px solid #ffc5af;outline-offset:3px}
+@media(max-width:800px){.layout{display:flex;flex-direction:column;gap:12px}.layout>*,aside{width:100%;min-width:0}aside{position:static;padding:18px}.hero{grid-template-columns:1fr;padding:38px 0 18px}.hero img{display:none}nav{gap:12px}#pedido{min-height:340px}}
+</style>
+</head>
+<body>
+<header><strong>Framekit</strong><nav><a href="catalogo.html">Catálogo</a><a href="exemplos/motion/index.html">Ver exemplo ↗</a><a href="https://github.com/arthurdtz/framekit">GitHub ↗</a></nav></header>
+<main>
+<div class="hero"><div><small>GUIA DE USO / 01</small><h1>Seu primeiro vídeo<br><span>com o Framekit</span></h1><p>Escolha a IA e o ritmo da edição. O guia monta o pedido com os seus dados, direto no navegador.</p></div><img src="05-biblioteca/objetos/25-foguete.png" alt=""></div>
+<div class="layout"><div>
+<section><small>01 / AMBIENTE</small><h2>Onde você vai trabalhar?</h2>
+<div class="options" id="ias" role="group" aria-label="Escolha uma IA">
+<button data-id="codex" aria-pressed="true">Codex</button><button data-id="claude" aria-pressed="false">Claude Code</button><button data-id="gemini" aria-pressed="false">Gemini CLI</button><button data-id="agente" aria-pressed="false">Outro agente</button><button data-id="chat" aria-pressed="false">Outro chat</button></div>
+<p id="como" aria-live="polite"></p>
+<details><summary>Como baixar e abrir o projeto</summary><ol><li>Entre no GitHub com uma conta que tenha acesso ao repositório privado.</li><li>Use <strong>Code → Download ZIP</strong> e extraia tudo. Se já abriu este guia dentro da pasta extraída, pule essa etapa.</li><li>Para usar um agente local, abra a pasta que contém <code>AGENTS.md</code>, <code>scripts</code> e <code>guia.html</code>. Mantenha as pastas ocultas.</li></ol><p>Se preferir usar Git, execute no terminal de uma pasta de trabalho vazia.</p><pre>git clone https://github.com/arthurdtz/framekit.git
+cd framekit</pre></details>
+</section>
+<section><small>02 / DIREÇÃO</small><h2>O que guia a edição?</h2>
+<label for="modo">Modo principal</label><select id="modo"><option value="motion">Motion narrado</option><option value="interface">Demonstração de interface</option><option value="musical">Montagem musical</option></select>
+<p id="direcao"></p>
+<label for="brief">O que você quer mostrar?</label><textarea id="brief" rows="3" placeholder="Ex. Quero mostrar como reservar uma mesa pelo celular."></textarea>
+<label for="formato">Formato e duração</label><input id="formato" value="Vertical 9:16, cerca de 25 segundos">
+<label for="midia">Materiais disponíveis</label><textarea id="midia" rows="2" placeholder="Indique arquivos, anexos ou descreva os takes."></textarea>
+<label for="entrega">Até onde a IA deve ir?</label><select id="entrega"><option value="plano">Plano de edição</option><option value="roteiro">Roteiro</option><option id="render" value="render">Editar e exportar o vídeo</option></select>
+</section>
+<section><small>03 / PREPARO</small><h2 id="prep"></h2><p id="preparo"></p>
+<details id="instalar"><summary>Preparar o terminal para editar</summary>
+<p>Instale <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> e <a href="https://ffmpeg.org/download.html">FFmpeg</a> com FFprobe. Na raiz, confira as versões e prepare o Python.</p>
+<pre>uv --version
+ffmpeg -version
+ffprobe -version
+uv sync --locked
+uv run scripts/video/curvas.py tabela</pre>
+<p>Para medir batidas, ajuste o nome da trilha e o fps. O primeiro uso pode baixar modelos e bibliotecas adicionais.</p>
+<pre>uv run --extra cpu scripts/som/batida.py trilha.mp3 --fps 30 --json grade.batidas.json</pre>
+<p>O agente precisa de acesso à pasta e ao terminal. Você pode ler os guias e abrir a prévia sem instalar essas ferramentas.</p></details>
+</section></div>
+<aside><small>04 / PEDIDO</small><h2>Copie e cole na IA</h2><p id="dica"></p><textarea id="pedido" rows="12" readonly aria-label="Pedido gerado"></textarea><div class="row"><button id="copiar" class="action">Copiar pedido</button><span id="aviso" role="status"></span></div></aside>
+</div>
+<section><small>05 / REVISÃO</small><h2>Confira o resultado</h2><p id="revisao"></p>
+<details><summary>O comando da skill não apareceu</summary><p>Reabra a raiz do projeto em uma nova sessão. Confira se as pastas ocultas <code>.agents</code> e <code>.claude</code> foram extraídas. Se o aplicativo não reconhecer o comando, escolha <strong>Outro agente</strong>. Para um chat sem arquivos locais, escolha <strong>Outro chat</strong>.</p></details>
+<details><summary>A IA não consegue ver os vídeos</summary><p>Um caminho no seu computador não dá acesso a um chat online. Anexe apenas material autorizado se o aplicativo aceitar esse formato. Outra opção é fornecer a transcrição e uma lista de cenas com tempos. Sem acesso aos arquivos, use o plano como guia de montagem.</p></details>
+</section></main>
+<footer><span>Framekit · Guia local</span><nav><a href="https://developers.openai.com/codex/skills/">Codex</a><a href="https://code.claude.com/docs/en/skills">Claude Code</a><a href="https://geminicli.com/docs/cli/gemini-md/">Gemini CLI</a></nav></footer>
+<script>
+const el=id=>document.getElementById(id)
+const apps={
+codex:['Abra a pasta do projeto no Codex. Comece um chat nessa pasta e use $framekit.','$framekit'],
+claude:['Abra o Claude Code na raiz. Digite /framekit seguido do pedido. Para Claude no navegador sem acesso à pasta, escolha Outro chat.','/framekit'],
+gemini:['Inicie o Gemini CLI na raiz. O arquivo GEMINI.md aponta para as instruções do projeto.','Use o Framekit. Leia AGENTS.md e .agents/skills/framekit/SKILL.md.'],
+agente:['Abra a raiz no seu editor ou agente. O pedido indica os arquivos de instruções que ele deve consultar.','Leia AGENTS.md e .agents/skills/framekit/SKILL.md e siga a referência correspondente ao modo escolhido.'],
+chat:['Use em ChatGPT, Claude, Gemini ou outro chat. O pedido leva as instruções em texto. Sem ferramentas de edição, o resultado será um roteiro ou plano.','Atue como editor de vídeo seguindo o método Framekit. Trabalhe apenas com as informações e os anexos disponíveis.']}
+const modos={
+motion:['Motion narrado','Marque as palavras-chave da fala. Conecte as ideias por um objeto recorrente, câmera contínua e mudanças de foco. Use texto curto no instante da fala.','Narração, roteiro e referências visuais.'],
+interface:['Demonstração de interface','Preserve a ordem real de uso. Mostre a intenção, o clique, a resposta e tempo para ler o resultado. Não cubra controles nem rostos.','Gravação de tela, fluxo desejado e locução, se houver.'],
+musical:['Montagem musical','Escolha os gestos mais fortes para as viradas da música. Alterne rajadas e respiros, preserve a fala e confira os cortes na batida. Sem áudio medido, trate os tempos como estimativas.','Trilha autorizada, takes e indicação das falas que devem permanecer.']}
+const tarefas={plano:'Entregue uma tabela com tempos, imagem, fala, corte e som. Identifique tempos estimados. Pare no plano.',roteiro:'Escreva o roteiro por cenas, com duração, ação, texto na tela e fala quando houver. Pare no roteiro.',render:'Edite e exporte um MP4 em uma nova versão, sem alterar os originais. Confira imagem e som e informe o caminho do arquivo. Se faltar uma ferramenta ou mídia indispensável, indique a pendência e entregue o plano possível.'}
+let app='codex'
+function update(){
+ const chat=app==='chat', m=modos[el('modo').value]
+ el('render').disabled=chat
+ if(chat&&el('entrega').value==='render')el('entrega').value='plano'
+ const end=el('entrega').value
+ el('como').textContent=apps[app][0]
+ el('direcao').textContent=m[1]
+ el('prep').textContent=chat?'Descreva ou anexe as cenas':'Separe os arquivos'
+ el('preparo').textContent=(chat?'Informe o que acontece em cada trecho. ':'Crie 04-projetos/meu-video/ e coloque cópias dos materiais nessa pasta. Indique o caminho no campo acima. ')+m[2]
+ el('instalar').hidden=chat
+ el('dica').textContent=chat?'Leve o texto e os anexos autorizados para a conversa.':'Cole o pedido em uma conversa aberta na raiz do Framekit.'
+ el('pedido').value=[apps[app][1]+' '+tarefas[end],m[0]+'. '+m[1], 'Objetivo: '+(el('brief').value.trim()||'Pergunte o tema antes de começar.'),'Formato: '+(el('formato').value.trim()||'A definir.'),'Materiais: '+(el('midia').value.trim()||'Confirme comigo os insumos disponíveis.'),'Use a identidade visual do briefing. Se faltar uma definição, sinalize a escolha provisória. Não publique.'].join('\n\n')
+ el('revisao').textContent=end==='render'?'Assista ao arquivo final no celular, com e sem som. Confira legibilidade, sincronismo, cortes e encerramento. Peça ajustes pelo tempo exato do vídeo.':end==='plano'?'Confira se a soma dos trechos cabe na duração desejada e se cada cena pode ser feita com os materiais disponíveis.':'Leia a fala em voz alta e cronometre. Confira se cada ação cabe no tempo previsto.'
+ el('aviso').textContent=''
+}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{app=b.dataset.id;document.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()})
+for(const id of ['brief','formato','midia','modo','entrega'])el(id).oninput=update
+el('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(el('pedido').value);el('aviso').textContent='Pedido copiado.'}catch{el('pedido').select();el('aviso').textContent='Texto selecionado. Use Ctrl+C ou ⌘C.'}}
+update()
+</script></body></html>
