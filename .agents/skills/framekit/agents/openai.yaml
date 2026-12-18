@@ -1,4 +1,4 @@
 interface:
   display_name: "Framekit"
-  short_description: "Motion narrado, interfaces e cortes na música"
-  default_prompt: "Use $framekit para escolher o ritmo e editar meu vídeo com os arquivos disponíveis."
+  short_description: "Briefing, calendário, feed e edição de vídeo"
+  default_prompt: "Use $framekit para conduzir o briefing da minha marca e preparar um calendário com roteiros para revisão."

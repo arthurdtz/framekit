@@ -2,13 +2,27 @@
 
 > Data: 2026-12-18 · Tipo: guia · Status: vigente
 
-**Resumo:** Um projeto de edição de vídeo com IA para Codex, Claude Code, Gemini CLI e outros assistentes. A fala guia o motion, a ação guia a demonstração de produto e a música guia a montagem. Cada projeto traz sua própria identidade visual.
+**Resumo:** Planeje redes sociais e produza posts, carrosséis e vídeos com IA. O Framekit orienta Codex, Claude Code, Gemini CLI e outros assistentes do briefing até a revisão das peças.
 
 ## Comece aqui
 
 **[Abrir o guia interativo do Framekit](https://arthurdtz.github.io/framekit/guia.html)**
 
-Escolha sua IA, o estilo do vídeo e a entrega desejada. O guia gera um pedido pronto para copiar direto no navegador, sem instalação ou download.
+Escolha a IA e a etapa de trabalho. O guia gera um pedido para copiar no navegador. Cole na IA e continue na mesma conversa ou forneça a versão atual do planejamento.
+
+## Começando uma marca ou rede social
+
+1. **Briefing com a IA.** Apresente o perfil, público, oferta, objetivo e tom de voz. Envie logos, manual, referências e materiais autorizados. Revise o resumo e confirme o que está correto.
+2. **Sistema visual do feed.** Defina como aplicar logo, cores, fontes, margens, fotos e grafismos em posts, carrosséis, capas e vídeos.
+3. **Calendário com textos prontos.** Combine período, frequência e formatos. A IA entrega as datas com um roteiro completo por publicação, incluindo legenda e chamada para ação.
+4. **Revisão livre.** Edite qualquer roteiro ou peça mudanças por ID. Por exemplo, “Mova P02 para sexta, reescreva a abertura de P04 e mantenha os outros textos”. Confira as versões atualizadas.
+5. **Produção.** Aprove o briefing, o sistema visual, o calendário e todos os roteiros do período. Peça as peças que quer produzir. Agendamento e publicação dependem de autorização separada.
+
+[Consultar o fluxo completo](.agents/skills/framekit/references/marca.md) · [Abrir o modelo editável](04-projetos/_modelo/marca.md)
+
+Guarde o planejamento e os materiais em uma pasta privada por perfil. O guia monta o pedido no navegador. A conversa e as revisões acontecem na IA escolhida.
+
+## Usar com sua IA
 
 [Explorar o catálogo](https://arthurdtz.github.io/framekit/catalogo.html) · [Assistir à demonstração](https://arthurdtz.github.io/framekit/exemplos/motion/)
 
@@ -22,9 +36,11 @@ Para editar com um agente local, [baixe o projeto completo](https://github.com/a
 | Outro agente com arquivos | Peça a leitura de `AGENTS.md` e `.agents/skills/framekit/SKILL.md` antes da tarefa. |
 | Chat sem acesso local | Selecione **Outro chat** no guia e cole o pedido gerado com as instruções do modo. |
 
-Para editar de fato, o agente precisa ler as mídias, executar ferramentas e salvar os arquivos. Sem esses recursos, use o chat para roteiro e plano de edição.
+Para editar de fato, o agente precisa ler as mídias, executar ferramentas e salvar os arquivos. Sem esses recursos, use o chat para briefing, sistema visual, calendário, roteiros e orientações de montagem.
 
- A [skill](.agents/skills/framekit/SKILL.md) usa as ferramentas e os exemplos deste repositório.
+## Vídeo avulso sem marca ou perfil
+
+A [skill](.agents/skills/framekit/SKILL.md) usa as ferramentas e os exemplos deste repositório.
 
 | Modo | Pedido de exemplo |
 |---|---|

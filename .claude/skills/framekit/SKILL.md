@@ -1,6 +1,6 @@
 ---
 name: framekit
-description: Editar ou planejar vídeos de motion narrado, demonstração de interface e montagem musical com o Framekit.
+description: Conduzir briefing, definir identidade visual, planejar calendário e roteiros de redes sociais, produzir feed e editar vídeos de motion narrado, interface e montagem musical.
 ---
 
 # Framekit

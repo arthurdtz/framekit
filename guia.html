@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Framekit · Primeiro vídeo</title>
+<title>Framekit · Guia de produção</title>
 <style>
 @font-face{font-family:Outfit;src:url(05-biblioteca/fontes/outfit/outfit-variavel-latin.woff2)}
 *{box-sizing:border-box}body{margin:0;background:#151518;color:#f7f4ee;font:17px/1.5 Outfit,system-ui,sans-serif;--accent:#ff9870;--dim:#c3c1c8;--line:#39393e}
@@ -11,12 +11,26 @@ main,header,footer{width:min(1080px,90%);margin:auto}header,footer,.row{display:
 .hero{display:grid;grid-template-columns:1fr 28%;align-items:center;padding:54px 0 38px;gap:22px}.hero img{width:100%;max-height:240px;object-fit:contain;transform:rotate(7deg)}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(46px,6vw,86px);line-height:.99;letter-spacing:-.058em;font-weight:600}h1 span,small,summary:hover{color:var(--accent)}small{font:600 13px monospace;letter-spacing:.1em;display:block;margin-bottom:14px}h2{font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.04em}p,li,footer{color:var(--dim)}strong,label{color:#fff}section{padding:28px 0;border-top:1px solid var(--line)}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:5%}
 aside{position:sticky;top:18px;background:#242429;padding:25px;border-radius:18px;border:1px solid var(--line)}button,textarea,input,select{font:inherit;color:inherit;border:1px solid #525258;border-radius:10px;padding:11px 13px;background:#1c1c20}button,select,summary{cursor:pointer}button{font-weight:600;font-size:15px}button:hover{border-color:var(--accent)}.action{background:var(--accent);color:#1b1614;border-color:transparent}.options{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}button[aria-pressed=true]{background:#ff987021;color:#ffb499;border-color:var(--accent)}textarea,select,input{display:block;width:100%;margin:7px 0 14px;resize:vertical}textarea{line-height:1.4;font-size:16px}#pedido{min-height:270px;background:#18181b}label{display:block;margin-top:16px}pre,code{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffc0a6}pre{padding:14px;background:#222226;border-radius:10px}summary{padding:12px 0}details{border-top:1px solid var(--line)}footer{padding:24px 0 44px;font-size:14px}#aviso{color:#aee0bf;font-size:14px}#dica{font-size:15px}ul,ol{padding-left:22px}li{padding:4px 0}:focus-visible{outline:3px solid #ffc5af;outline-offset:3px}
 @media(max-width:800px){.layout{display:flex;flex-direction:column;gap:12px}.layout>*,aside{width:100%;min-width:0}aside{position:static;padding:18px}.hero{grid-template-columns:1fr;padding:38px 0 18px}.hero img{display:none}nav{gap:12px}#pedido{min-height:340px}}
+[hidden]{display:none!important}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;list-style:none;counter-reset:passo;padding:0;margin:24px 0 34px}
+.steps li{counter-increment:passo;border-top:2px solid var(--line);padding:12px 4px;font-size:15px}
+.steps li:before{content:"0" counter(passo);font:13px monospace;color:var(--accent)}
+.steps strong{display:block;font-size:19px;margin:6px 0}
+.steps li.atual{border-color:var(--accent)}
+#marcaCampos a{color:var(--accent)}#marcaCampos p{font-size:16px}
+@media(max-width:550px){.steps{display:block}.steps li{padding:6px 0}.steps strong{display:inline;margin:0 8px}}
 </style>
 </head>
 <body>
 <header><strong>Framekit</strong><nav><a href="catalogo.html">Catálogo</a><a href="exemplos/motion/index.html">Ver exemplo ↗</a><a href="https://github.com/arthurdtz/framekit">GitHub ↗</a></nav></header>
 <main>
-<div class="hero"><div><small>GUIA DE USO / 01</small><h1>Seu primeiro vídeo<br><span>com o Framekit</span></h1><p>Escolha a IA e o ritmo da edição. O guia monta o pedido com os seus dados, direto no navegador.</p></div><img src="05-biblioteca/objetos/25-foguete.png" alt=""></div>
+<div class="hero"><div><small>GUIA DE USO / 01</small><h1>Da marca ao feed<br><span>com o Framekit</span></h1><p>Comece pelo briefing, revise os roteiros e só então produza. Escolha uma etapa e leve o pedido para a sua IA.</p></div><img src="05-biblioteca/objetos/25-foguete.png" alt=""></div>
+<div class="options" role="group" aria-label="Tipo de trabalho">
+<button data-flow="marca" aria-pressed="true">Marca ou rede social</button>
+<button data-flow="video" aria-pressed="false">Vídeo avulso sem marca</button>
+</div>
+<div id="trilha"><p>Use a mesma conversa para continuar. Se mudar de IA, envie o planejamento atualizado. Os dados deste formulário ficam na página enquanto ela estiver aberta.</p>
+<ol class="steps"><li><strong>Briefing</strong>Confirme a marca, o público e os logos.</li><li><strong>Sistema visual</strong>Defina como o feed vai funcionar.</li><li><strong>Calendário</strong>Receba todos os roteiros completos.</li><li><strong>Revisão</strong>Edite textos e aprove as versões.</li><li><strong>Produção</strong>Peça as peças já aprovadas.</li></ol></div>
 <div class="layout"><div>
 <section><small>01 / AMBIENTE</small><h2>Onde você vai trabalhar?</h2>
 <div class="options" id="ias" role="group" aria-label="Escolha uma IA">
@@ -25,7 +39,25 @@ aside{position:sticky;top:18px;background:#242429;padding:25px;border-radius:18p
 <details><summary>Como baixar e abrir o projeto</summary><p>Para montar um pedido ou usar o guia em um chat, basta esta página. Para trabalhar com os scripts e a skill no computador, siga as etapas abaixo.</p><ol><li><a href="https://github.com/arthurdtz/framekit/archive/refs/heads/main.zip">Baixe o ZIP do Framekit</a> e extraia todos os arquivos.</li><li>Para usar um agente local, abra a pasta que contém <code>AGENTS.md</code>, <code>scripts</code> e <code>guia.html</code>. Mantenha as pastas ocultas.</li></ol><p>Se preferir usar Git, execute no terminal de uma pasta de trabalho vazia.</p><pre>git clone https://github.com/arthurdtz/framekit.git
 cd framekit</pre></details>
 </section>
-<section><small>02 / DIREÇÃO</small><h2>O que guia a edição?</h2>
+<section id="marcaCampos"><small>02 / PLANEJAMENTO</small><h2>Em que etapa você está?</h2>
+<label for="etapa">Próximo pedido para a IA</label>
+<select id="etapa">
+<option value="briefing">1. Fazer o briefing com a IA</option>
+<option value="visual">2. Definir o sistema visual do feed</option>
+<option value="calendario">3. Montar calendário e todos os roteiros</option>
+<option value="revisar">4. Revisar ou aprovar versões</option>
+<option value="produzir">5. Produzir as peças aprovadas</option>
+</select>
+<p id="ajudaEtapa"></p>
+<label for="perfil">Marca, perfil e rede social</label><input id="perfil" placeholder="Ex. Perfil de uma cafeteria no Instagram">
+<label for="contexto">O que a IA já pode saber?</label><textarea id="contexto" rows="3" placeholder="Público, objetivo, oferta e tom de voz. Se estiver começando, deixe a IA perguntar."></textarea>
+<label for="recursos">Logos e materiais</label><textarea id="recursos" rows="2" placeholder="Descreva o que vai anexar à IA ou indique a pasta local."></textarea>
+<label for="periodo">Período, frequência e formatos</label><input id="periodo" placeholder="Ex. Maio, dois Reels e um carrossel por semana">
+<div id="mudancas" hidden><label for="ajustes">O que deseja revisar ou aprovar?</label><textarea id="ajustes" rows="3" placeholder="Ex. Mude o título de P02 e deixe P03 como está."></textarea></div>
+<div id="pecas" hidden><label for="ids">Quais peças quer produzir?</label><input id="ids" placeholder="Ex. P02 e P05"></div>
+<p><a href="https://github.com/arthurdtz/framekit/blob/main/04-projetos/_modelo/marca.md">Ver modelo editável no GitHub ↗</a></p>
+</section>
+<section id="videoCampos" hidden><small>02 / DIREÇÃO</small><h2>O que guia a edição?</h2>
 <label for="modo">Modo principal</label><select id="modo"><option value="motion">Motion narrado</option><option value="interface">Demonstração de interface</option><option value="musical">Montagem musical</option></select>
 <p id="direcao"></p>
 <label for="brief">O que você quer mostrar?</label><textarea id="brief" rows="3" placeholder="Ex. Quero mostrar como reservar uma mesa pelo celular."></textarea>
@@ -59,30 +91,72 @@ codex:['Abra a pasta do projeto no Codex. Comece um chat nessa pasta e use $fram
 claude:['Abra o Claude Code na raiz. Digite /framekit seguido do pedido. Para Claude no navegador sem acesso à pasta, escolha Outro chat.','/framekit'],
 gemini:['Inicie o Gemini CLI na raiz. O arquivo GEMINI.md aponta para as instruções do projeto.','Use o Framekit. Leia AGENTS.md e .agents/skills/framekit/SKILL.md.'],
 agente:['Abra a raiz no seu editor ou agente. O pedido indica os arquivos de instruções que ele deve consultar.','Leia AGENTS.md e .agents/skills/framekit/SKILL.md e siga a referência correspondente ao modo escolhido.'],
-chat:['Use em ChatGPT, Claude, Gemini ou outro chat. O pedido leva as instruções em texto. Sem ferramentas de edição, o resultado será um roteiro ou plano.','Atue como editor de vídeo seguindo o método Framekit. Trabalhe apenas com as informações e os anexos disponíveis.']}
+chat:['Use em ChatGPT, Claude, Gemini ou outro chat. O pedido leva as instruções em texto. Sem ferramentas de edição, use o chat para planejar, escrever e revisar.','Use o método Framekit conforme as orientações abaixo. Trabalhe apenas com as informações e os anexos disponíveis.']}
 const modos={
 motion:['Motion narrado','Marque as palavras-chave da fala. Conecte as ideias por um objeto recorrente, câmera contínua e mudanças de foco. Use texto curto no instante da fala.','Narração, roteiro e referências visuais.'],
 interface:['Demonstração de interface','Preserve a ordem real de uso. Mostre a intenção, o clique, a resposta e tempo para ler o resultado. Não cubra controles nem rostos.','Gravação de tela, fluxo desejado e locução, se houver.'],
 musical:['Montagem musical','Escolha os gestos mais fortes para as viradas da música. Alterne rajadas e respiros, preserve a fala e confira os cortes na batida. Sem áudio medido, trate os tempos como estimativas.','Trilha autorizada, takes e indicação das falas que devem permanecer.']}
 const tarefas={plano:'Entregue uma tabela com tempos, imagem, fala, corte e som. Identifique tempos estimados. Pare no plano.',roteiro:'Escreva o roteiro por cenas, com duração, ação, texto na tela e fala quando houver. Pare no roteiro.',render:'Edite e exporte um MP4 em uma nova versão, sem alterar os originais. Confira imagem e som e informe o caminho do arquivo. Se faltar uma ferramenta ou mídia indispensável, indique a pendência e entregue o plano possível.'}
-let app='codex'
+let app='codex', flow='marca'
+const etapas={
+ briefing:['A IA conduz a conversa. Você pode começar só com o nome do perfil.', 'Conduza o briefing comigo em rodadas curtas. Leia o que já enviei e pergunte só o que falta sobre marca, rede, oferta, público, objetivo, diferenciais, tom de voz, restrições, frequência, formatos, período, campanhas e responsável pela aprovação. Solicite logos e variantes, manual, cores, fontes, referências, fotos, vídeos e permissões. Separe fatos, hipóteses e pendências. Comece pelas perguntas e aguarde minhas respostas. Ao final, apresente o resumo para confirmação antes de planejar.'],
+ visual:['Use o briefing confirmado. Se faltar manual, revise as propostas de identidade com a IA.', 'Crie o sistema visual do feed com base no briefing e nos arquivos verificados. Defina regras de uso e proteção do logo, papéis das cores, contraste, tipografia, grade, margens, recortes, fotos, grafismos e movimento. Descreva aplicações para post único, capa, páginas e fechamento de carrossel, Stories, capa de Reel e legendas conforme os formatos. Marque propostas e pendências, sem inventar logos. Apresente para revisão.'],
+ calendario:['Cada data recebe um roteiro completo. Você poderá mudar qualquer publicação por ID.', 'Monte o calendário de todo o período. Confirme datas e ritmo se faltarem. Use uma tabela editável com ID estável, data, rede, formato, objetivo e tema. Entregue junto um roteiro completo para cada ID, com legenda e chamada para ação. Em vídeo, detalhe gancho, tempos, fala exata, ação, texto na tela e som por cena. Em carrossel ou Stories, escreva cada tela e sua direção visual. Para post único, inclua título, texto final e composição. Confira se todas as datas têm roteiros. Se precisar dividir em lotes, liste o que falta. Ofereça revisão de todos antes da produção.'],
+ revisar:['Edite o documento ou descreva as alterações. Uma mudança em P02 preserva os outros textos.', 'Releia a última versão e apresente o calendário e todos os roteiros editáveis. Aplique apenas as alterações pedidas, mantenha IDs e edições manuais e destaque as diferenças. Reabra a revisão dos itens afetados e preserve os demais. Registre somente aprovações explícitas nas versões indicadas. Aprovar datas não aprova roteiros. Liste pendências antes de produzir.'],
+ produzir:['Selecionar esta etapa não aprova nada. A IA precisa conferir a versão aceita de cada item.', 'Antes de produzir, confira a aprovação explícita das versões atuais do briefing, sistema visual, calendário e todos os roteiros do período. Verifique se cada ID tem um roteiro completo. Se faltar algo, liste as pendências e pare. Confirme os materiais e os IDs pedidos. Use somente as versões aprovadas.']
+}
+function marca(appChat){
+ const etapa=el('etapa').value, [ajuda,acao]=etapas[etapa], produzir=etapa==='produzir'
+ const val=id=>el(id).value.trim()
+ document.querySelectorAll('.steps li').forEach((item,i)=>item.classList.toggle('atual',i===el('etapa').selectedIndex))
+ el('ajudaEtapa').textContent=ajuda
+ el('mudancas').hidden=etapa!=='revisar'
+ el('pecas').hidden=!produzir
+ el('prep').textContent=etapa==='briefing'?'Converse com a IA':'Retome a versão atual'
+ el('preparo').textContent=(etapa==='briefing'?'Anexe os logos e as referências autorizadas na própria IA. Não envie senhas. ':'Envie as decisões e os textos mais recentes, incluindo mudanças manuais. ')+(appChat?'Guarde uma cópia do planejamento em um documento editável.':'Mantenha o planejamento privado em 04-projetos/marca/perfil/. Use uma pasta diferente por perfil.')
+ el('instalar').hidden=appChat||!produzir
+ el('dica').textContent=appChat?'Cole o pedido no chat. Anexe só o que ele precisa para esta etapa.':'Cole este pedido na IA com a pasta do Framekit aberta.'
+ const base=[apps[app][1],acao]
+ if(etapa!=='briefing')base.push('Reaproveite o briefing confirmado. Se ele faltar, faça o briefing comigo e aguarde minha confirmação antes de avançar.')
+ for(const [id,label] of [['perfil','Perfil'],['contexto','Contexto'],['recursos','Materiais'],['periodo','Planejamento']]){
+  if(val(id))base.push(label+': '+val(id))
+ }
+ if(etapa==='revisar')base.push(val('ajustes')?'Minhas instruções de revisão: '+val('ajustes'):'Pergunte quais IDs quero alterar ou aprovar.')
+ if(produzir){
+  base.push(val('ids')?'Peças solicitadas: '+val('ids'):'Pergunte quais IDs quero produzir antes de começar.')
+  base.push(appChat?'Entregue instruções finais de montagem por peça. Não alegue ter criado arquivos sem acesso às ferramentas.':'Produza apenas os IDs solicitados e liberados. Para feed, aplique a identidade e confira recortes e legibilidade. Para vídeo, confira imagem e som no render. Salve novas versões sem sobrescrever as anteriores.')
+ }else base.push('Pare nesta etapa. Não produza as peças finais.')
+ base.push('Mantenha o planejamento editável e registre decisões por versão. Não agende nem publique.')
+ el('pedido').value=base.join('\n\n')
+ el('revisao').textContent=produzir?'Compare cada peça com o roteiro aprovado e o sistema visual. A produção não autoriza agendamento ou publicação.':'Revise a resposta da IA antes de continuar. Você pode mudar qualquer roteiro. Para liberar a produção, confirme o briefing, o sistema visual, o calendário e todos os roteiros do período nas versões atuais.'
+}
 function update(){
  const chat=app==='chat', m=modos[el('modo').value]
+ el('como').textContent=apps[app][0]
+ el('aviso').textContent=''
+ el('pedido').scrollTop=0
+ el('trilha').hidden=el('marcaCampos').hidden=flow!=='marca'
+ el('videoCampos').hidden=flow==='marca'
+ if(flow==='marca')return marca(chat)
  el('render').disabled=chat
  if(chat&&el('entrega').value==='render')el('entrega').value='plano'
  const end=el('entrega').value
- el('como').textContent=apps[app][0]
  el('direcao').textContent=m[1]
  el('prep').textContent=chat?'Descreva ou anexe as cenas':'Separe os arquivos'
  el('preparo').textContent=(chat?'Informe o que acontece em cada trecho. ':'Crie 04-projetos/meu-video/ e coloque cópias dos materiais nessa pasta. Indique o caminho no campo acima. ')+m[2]
  el('instalar').hidden=chat
  el('dica').textContent=chat?'Leve o texto e os anexos autorizados para a conversa.':'Cole o pedido em uma conversa aberta na raiz do Framekit.'
- el('pedido').value=[apps[app][1]+' '+tarefas[end],m[0]+'. '+m[1], 'Objetivo: '+(el('brief').value.trim()||'Pergunte o tema antes de começar.'),'Formato: '+(el('formato').value.trim()||'A definir.'),'Materiais: '+(el('midia').value.trim()||'Confirme comigo os insumos disponíveis.'),'Use a identidade visual do briefing. Se faltar uma definição, sinalize a escolha provisória. Não publique.'].join('\n\n')
+ el('pedido').value=[apps[app][1]+' Vídeo avulso sem marca ou perfil. '+tarefas[end],m[0]+'. '+m[1], 'Objetivo: '+(el('brief').value.trim()||'Pergunte o tema antes de começar.'),'Formato: '+(el('formato').value.trim()||'A definir.'),'Materiais: '+(el('midia').value.trim()||'Confirme comigo os insumos disponíveis.'),'Siga a direção visual informada. Sinalize escolhas provisórias. Não publique.'].join('\n\n')
  el('revisao').textContent=end==='render'?'Assista ao arquivo final no celular, com e sem som. Confira legibilidade, sincronismo, cortes e encerramento. Peça ajustes pelo tempo exato do vídeo.':end==='plano'?'Confira se a soma dos trechos cabe na duração desejada e se cada cena pode ser feita com os materiais disponíveis.':'Leia a fala em voz alta e cronometre. Confira se cada ação cabe no tempo previsto.'
  el('aviso').textContent=''
 }
 document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{app=b.dataset.id;document.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()})
-for(const id of ['brief','formato','midia','modo','entrega'])el(id).oninput=update
+document.querySelectorAll('[data-flow]').forEach(b=>b.onclick=()=>{
+ flow=b.dataset.flow
+ document.querySelectorAll('[data-flow]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ update()
+})
+document.querySelectorAll('input, select, textarea:not([readonly])').forEach(field=>field.oninput=update)
 el('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(el('pedido').value);el('aviso').textContent='Pedido copiado.'}catch{el('pedido').select();el('aviso').textContent='Texto selecionado. Use Ctrl+C ou ⌘C.'}}
 update()
 </script></body></html>
